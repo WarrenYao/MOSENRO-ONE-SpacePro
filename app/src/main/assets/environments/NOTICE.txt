@@ -1,0 +1,15 @@
+PICO forest panorama (T_Skybox_001.png), copyright 2026 PICO.
+Source: PICO Spatial SDK Sample SpatialAudio, revision 77c8f8b973d738d2b99b23b5de249d775721451b.
+https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-SpatialAudio/tree/77c8f8b973d738d2b99b23b5de249d775721451b
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Converted from PNG to JPEG (quality 91) at the original 8192 × 4096 resolution.
+
+Poly Haven Studio (optional windowed studio), by Greg Zaal / Poly Haven.
+CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+Asset terms at https://polyhaven.com/license
+Source https://polyhaven.com/a/poly_haven_studio
+Original https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/poly_haven_studio.jpg
+Unmodified 8192 × 4096 tonemapped JPEG, 43,458,972 bytes.
+Publisher MD5 b0318b69cb1619e7a36283df441e087c
+SHA-256 82b99d2198bfa82ea38c3bea84db5c369cb75676303e7a6a8d3c4e7892d1e04f
