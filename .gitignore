@@ -59,3 +59,4 @@ google-services.json
 # <<< pico-cli managed <<<
 
 /assets/
+.vibelab/
