@@ -144,9 +144,14 @@ def _trim_orb_halo(mask: np.ndarray, score: np.ndarray) -> np.ndarray:
 
 
 def sdf_from_alpha(alpha: np.ndarray) -> np.ndarray:
-    """Match the template SDF: interior distance, 32px spread, all channels."""
+    """Match the template SDF: interior distance, 32px spread, all channels.
+
+    Pad with a 1px False border before EDT so shapes touching the canvas edge
+    (like the circular background) do not produce edge-midpoint protrusions.
+    """
     inside = alpha >= 128
-    distance = distance_transform_edt(inside)
+    padded = np.pad(inside, 1, mode="constant", constant_values=False)
+    distance = distance_transform_edt(padded)[1:-1, 1:-1]
     value = np.clip(np.rint(distance * (255.0 / SDF_SPREAD_PX)), 0, 255).astype(
         np.uint8
     )
@@ -191,7 +196,7 @@ def build_layers(src_rgb: np.ndarray) -> tuple[np.ndarray, np.ndarray, dict]:
             f"{SAFE_RADIUS:.1f}px safe zone (scale {scale:.3f} required)"
         )
 
-    circle = radius <= (SIZE / 2.0 + 0.75)
+    circle = radius <= (SIZE / 2.0)
     layer0 = np.zeros((SIZE, SIZE, 4), np.uint8)
     layer0[..., :3] = np.clip(np.rint(bg_rgb), 0, 255).astype(np.uint8)
     layer0[..., 3] = np.where(circle, 255, 0).astype(np.uint8)
